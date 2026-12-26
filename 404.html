@@ -18,25 +18,22 @@ p{margin:8px 0 20px;font-weight:500}
 a{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border:2.5px solid #15120c;border-radius:25px;background:#fff;color:#15120c;font-weight:700;text-decoration:none}
 a:hover{background:#ffe11b}
 :focus-visible{outline:3px solid #15120c;outline-offset:3px}
-#face{cursor:pointer;outline:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
-#face:focus-visible .ring{stroke:#fff}
 #sway{animation:sway 4.4s ease-in-out infinite alternate}
-.hang{animation:hang 2.9s ease-in-out infinite alternate}
+.hang{animation:hang 2.9s ease-in-out infinite alternate}#face .hang{animation-duration:3.7s}
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 @keyframes hang{from{transform:rotate(3deg)}to{transform:rotate(-3deg)}}
-.up #cut,.up .sad,body:not(.up) #whole,body:not(.up) .glad{display:none}
-@media(prefers-reduced-motion:reduce){#sway,.hang{animation:none}#face{transition:none}}
+@media(prefers-reduced-motion:reduce){#sway,.hang{animation:none}}
 </style></head><body>
 <main>
 <canvas id="bg" aria-hidden="true"></canvas>
-<svg id="art" role="group"></svg>
+<svg id="art" aria-hidden="true"></svg>
 <div class="say"><h1></h1><p></p><a href="/"></a></div>
 </main>
 <script>
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},en=get('lang')==='en',$=q=>document.querySelector(q);
 const theme=get('mode');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
-const text=en?['Page not found','The address may have changed, or the page never existed.','Back to home','Hang the fallen piece back up','Page not found · Taejun Kim']:['페이지를 찾을 수 없어요','주소가 바뀌었거나 없는 페이지예요.','처음으로 가기','떨어진 조각 다시 달기','페이지를 찾을 수 없어요 · 김태준'];
-if(en)document.documentElement.lang='en';$('h1').textContent=text[0];$('p').textContent=text[1];$('a').textContent=text[2];document.title=text[4];
+const text=en?['Page not found','The address may have changed, or the page never existed.','Back to home','Page not found · Taejun Kim']:['페이지를 찾을 수 없어요','주소가 바뀌었거나 없는 페이지예요.','처음으로 가기','페이지를 찾을 수 없어요 · 김태준'];
+if(en)document.documentElement.lang='en';$('h1').textContent=text[0];$('p').textContent=text[1];$('a').textContent=text[2];document.title=text[3];
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let dpr=1,scenes=[],turn=0;
 const scene=(v,W,Hh,S,off,end)=>{const m=cv(W*dpr,Hh*dpr),x=m.getContext('2d'),fr=cv(W*dpr,Hh*dpr),z=fr.getContext('2d');x.scale(dpr,dpr);z.scale(dpr,dpr);
@@ -69,16 +66,13 @@ const four='M.14-1H.52V.2H.8V.54H.52V1H.14V.54H-.8V.2ZM.14-.4-.27.2H.14Z';
 const num=(x,y,k,a,b)=>`<g transform="translate(${x} ${y})"><g class="hang"><path d="M0 0V${k*.62}" stroke="#15120c" stroke-width="${k*.055}"/><g transform="translate(${-.33*k} ${1.55*k}) scale(${k})" stroke="#15120c" stroke-linejoin="round" fill-rule="evenodd"><path d="${four}" transform="translate(.13 .1)" fill="${b}" stroke-width=".16"/><path d="${four}" fill="${a}" stroke-width=".1"/><path d="M.23-.9H.41M.23-.76V-.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".07" stroke-linecap="round"/></g><circle cy="${k*.5}" r="${k*.075}" fill="#fff" stroke="#15120c" stroke-width="${k*.05}"/></g></g>`;
 const draw=()=>{const m=$('main'),W=m.clientWidth,H=m.clientHeight,o=m.getBoundingClientRect(),u=Math.max(330,Math.min(640,W*.5));dpr=Math.min(2,devicePixelRatio||1);
  const box=[...document.querySelectorAll('h1,p,a')].map(n=>{const r=document.createRange();r.selectNodeContents(n);const b=n.tagName==='A'?n.getBoundingClientRect():r.getBoundingClientRect();return[b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top]});
- const hill=box[0][1]-Math.max(44,Math.min(W*.105,92)*1.05),k=Math.min(W*.105,(hill-40)*.2,92),cx=W/2,top=Math.max(54,hill*.16),arm=Math.min(W*.3,k*3.1),f=k*.92,low=top+k*1.55;
+ const hill=box[0][1]-Math.max(44,.09*u),k=Math.min(W*.105,(hill-40)*.2,92),cx=W/2,top=Math.max(54,hill*.16),arm=Math.min(W*.3,k*3.1),f=k*.92;
  box.push([cx-arm-k,0,cx+arm+k*1.2,top+k*2.7]);
  box.clouds=W>760?[[.11,hill*.4,.24],[.885,hill*.27,.2]]:[[.24,hill*.66,.22],[.72,hill*.54,.17]];
  scenes=[0,1,2].map(v=>scene(v,W,H,u,hill-.79*u,box)[0]);
  const art=$('#art');art.setAttribute('viewBox',`0 0 ${W} ${H}`);
- art.innerHTML=`<path d="M${cx} 0V${top}" stroke="#15120c" stroke-width="${k*.05}"/><g transform="translate(${cx} ${top})"><g id="sway"><path d="M${-arm} 0H${arm}" stroke="#15120c" stroke-width="${k*.25}" stroke-linecap="round"/><path d="M${-arm} 0H${arm}" stroke="#fff6e6" stroke-width="${k*.14}" stroke-linecap="round"/>${num(-arm,0,k,'#f2603c','#b93a1d')}${num(arm,0,k,'#3f93ff','#1c5fc4')}<g id="cut" fill="none" stroke="#15120c" stroke-width="${k*.05}" stroke-linecap="round"><path d="M0 0C${k*.06} ${k*.3} ${-k*.08} ${k*.45} ${k*.03} ${k*.72}M${k*.03} ${k*.72}l${-k*.1} ${k*.13}M${k*.03} ${k*.72}l${k*.02} ${k*.17}M${k*.03} ${k*.72}l${k*.13} ${k*.1}"/></g><path id="whole" d="M0 0V${k*.7}" stroke="#15120c" stroke-width="${k*.055}"/><circle r="${k*.12}" fill="#fff" stroke="#15120c" stroke-width="${k*.05}"/></g></g>
-<ellipse id="shade" cx="${cx+k*.1}" cy="${hill+f*.42}" rx="${f*1.15}" ry="${f*.16}" fill="#15120c" opacity=".2"/>
-<g id="face" role="button" tabindex="0" aria-label="${text[3]}"><g transform="scale(${f})"><rect x="-1" y="-1" width="2" height="2" rx=".52" transform="translate(.12 .1)" fill="#c98a00" stroke="#15120c" stroke-width=".16"/><rect class="ring" x="-1" y="-1" width="2" height="2" rx=".52" fill="#ffe11b" stroke="#15120c" stroke-width=".11"/><path d="M-.94.36C-.5.7.5.7.94.36V.48A.46.46 0 0 1 .48.94H-.48A.46.46 0 0 1-.94.48Z" fill="#ffc400"/><circle cx="-.42" cy="-.23" r=".34" fill="#15120c"/><rect x=".1" y="-.56" width=".64" height=".68" rx=".14" fill="#15120c"/><path d="M-.58-.3a.18.18 0 0 1 .12-.13M.25-.41H.4" fill="none" stroke="#fff" stroke-width=".09" stroke-linecap="round"/><path class="glad" d="M-.5.36C-.26.68.26.68.5.36" fill="none" stroke="#15120c" stroke-width=".17" stroke-linecap="round"/><path class="sad" d="M-.32.6C-.16.42.16.42.32.6" fill="none" stroke="#15120c" stroke-width=".17" stroke-linecap="round"/></g></g>`;
- const face=$('#face'),put=()=>{const on=document.body.classList.contains('up');face.style.transform=on?`translate(${cx}px,${low}px)`:`translate(${cx}px,${hill-f*.42}px) rotate(-14deg)`;$('#shade').style.display=on?'none':''},flip=()=>{document.body.classList.toggle('up');put()};
- put();face.onclick=flip;face.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};paint()};
+ art.innerHTML=`<path d="M${cx} 0V${top}" stroke="#15120c" stroke-width="${k*.05}"/><g transform="translate(${cx} ${top})"><g id="sway"><path d="M${-arm} 0H${arm}" stroke="#15120c" stroke-width="${k*.25}" stroke-linecap="round"/><path d="M${-arm} 0H${arm}" stroke="#fff6e6" stroke-width="${k*.14}" stroke-linecap="round"/>${num(-arm,0,k,'#f2603c','#b93a1d')}${num(arm,0,k,'#3f93ff','#1c5fc4')}<g id="face"><g class="hang"><path d="M0 0V${k*.7}" stroke="#15120c" stroke-width="${k*.055}"/><g transform="translate(0 ${k*1.55}) scale(${f})"><rect x="-1" y="-1" width="2" height="2" rx=".52" transform="translate(.12 .1)" fill="#c98a00" stroke="#15120c" stroke-width=".16"/><rect x="-1" y="-1" width="2" height="2" rx=".52" fill="#ffe11b" stroke="#15120c" stroke-width=".11"/><path d="M-.94.36C-.5.7.5.7.94.36V.48A.46.46 0 0 1 .48.94H-.48A.46.46 0 0 1-.94.48Z" fill="#ffc400"/><circle cx="-.42" cy="-.23" r=".34" fill="#15120c"/><rect x=".1" y="-.56" width=".64" height=".68" rx=".14" fill="#15120c"/><path d="M-.58-.3a.18.18 0 0 1 .12-.13M.25-.41H.4" fill="none" stroke="#fff" stroke-width=".09" stroke-linecap="round"/><path d="M-.5.36C-.26.68.26.68.5.36" fill="none" stroke="#15120c" stroke-width=".17" stroke-linecap="round"/></g></g></g><circle r="${k*.12}" fill="#fff" stroke="#15120c" stroke-width="${k*.05}"/></g></g>`;
+ paint()};
 const paint=()=>{const m=scenes[calm?0:turn++%3],c=$('#bg');if(!m)return;if(c.width!==m.width||c.height!==m.height){c.width=m.width;c.height=m.height}const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(m,0,0)};
 new ResizeObserver(draw).observe($('main'));document.fonts&&document.fonts.ready.then(draw);if(!calm)setInterval(()=>document.hidden||paint(),360);
 </script>
