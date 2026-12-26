@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페이지를 찾을 수 없어요 · 김태준</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:light-dark(#fff,#15120c);color:#15120c;font:17px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+main{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+canvas,svg{position:absolute;inset:0;width:100%;height:100%}
+.say{position:absolute;left:0;right:0;bottom:clamp(44px,8vh,84px);padding:0 36px;text-align:center}
+h1{margin:0;font-size:clamp(27px,4vw,46px);line-height:1.25;letter-spacing:-.04em;font-weight:800}
+p{margin:8px 0 20px;font-weight:500}
+a{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border:2.5px solid #15120c;border-radius:25px;background:#fff;color:#15120c;font-weight:700;text-decoration:none}
+a:hover{background:#ffe11b}
+:focus-visible{outline:3px solid #15120c;outline-offset:3px}
+#face{cursor:pointer;outline:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+#face:focus-visible .ring{stroke:#fff}
+#sway{animation:sway 4.4s ease-in-out infinite alternate}
+.hang{animation:hang 2.9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes hang{from{transform:rotate(3deg)}to{transform:rotate(-3deg)}}
+.up #cut,.up .sad,body:not(.up) #whole,body:not(.up) .glad{display:none}
+@media(prefers-reduced-motion:reduce){#sway,.hang{animation:none}#face{transition:none}}
+</style></head><body>
+<main>
+<canvas id="bg" aria-hidden="true"></canvas>
+<svg id="art" role="group"></svg>
+<div class="say"><h1></h1><p></p><a href="/"></a></div>
+</main>
+<script>
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},en=get('lang')==='en',$=q=>document.querySelector(q);
+const theme=get('mode');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
+const text=en?['Page not found','The address may have changed, or the page never existed.','Back to home','Hang the fallen piece back up','Page not found · Taejun Kim']:['페이지를 찾을 수 없어요','주소가 바뀌었거나 없는 페이지예요.','처음으로 가기','떨어진 조각 다시 달기','페이지를 찾을 수 없어요 · 김태준'];
+if(en)document.documentElement.lang='en';$('h1').textContent=text[0];$('p').textContent=text[1];$('a').textContent=text[2];document.title=text[4];
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let dpr=1,scenes=[],turn=0;
+const scene=(v,W,Hh,S,off,end)=>{const m=cv(W*dpr,Hh*dpr),x=m.getContext('2d'),fr=cv(W*dpr,Hh*dpr),z=fr.getContext('2d');x.scale(dpr,dpr);z.scale(dpr,dpr);
+ let k=77+v*1301;const rnd=()=>(k=(k*16807)%2147483647)/2147483647,ta=Array.from({length:512},rnd),ns=q=>{const i=Math.floor(q),f=q-i,t=f*f*(3-2*f);return ta[i&511]*(1-t)+ta[(i+1)&511]*t-.5};
+ let fk=9;const fix=()=>(fk=(fk*16807)%2147483647)/2147483647,u=S,INK='#15120c',lw=Math.max(1.5,.0046*u);let seed=0;
+ const path=(p,closed)=>{const o=[],n=p.length,at=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];seed+=37.7;let d=seed;for(let i=0;i<(closed?n:n-1);i++){const [a,b,c,e]=[at(i-1),at(i),at(i+1),at(i+2)],L=Math.hypot(c[0]-b[0],c[1]-b[1]),st=Math.max(2,Math.ceil(L/3));for(let j=0;j<st;j++){const t=j/st,h=q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-e[q])*t*t+(3*b[q]-a[q]-3*c[q]+e[q])*t*t*t);d+=L/st;o.push([h(0)+ns(d/17)*.0045*u,h(1)+ns(d/14+90)*.0045*u,d])}}if(closed)o.push(o[0]);else o.push([...p[n-1],d]);return o};
+ const fill=(o,c,dx=0,dy=0)=>{x.fillStyle=c;x.beginPath();o.forEach(q=>x.lineTo(q[0]+dx,q[1]+dy));x.fill()};
+ const ink=(o,w=1,c=x)=>{const n=o.length,l=[],q=[];o.forEach((e,i)=>{const a=o[Math.max(0,i-1)],b=o[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,h=lw*w*.5*(1+.75*ns(e[2]/23+40));l.push([e[0]-dy/L*h,e[1]+dx/L*h]);q.push([e[0]+dy/L*h,e[1]-dx/L*h])});c.fillStyle=INK;c.beginPath();[...l,...q.reverse()].forEach(e=>c.lineTo(e[0],e[1]));c.closePath();c.fill();for(const e of [o[0],o[n-1]]){const h=lw*w*.5*(1+.75*ns(e[2]/23+40));c.beginPath();c.arc(e[0],e[1],h,0,7);c.fill()}};
+ const line=(p,w)=>ink(path(p),w);
+ x.fillStyle='#ffe11b';x.fillRect(0,0,W,Hh);
+ /* 구름 */
+ const puff=(cx,cy,w,h,b,c,sc=1)=>{const p=[];b.forEach(([bx,by,br])=>{for(let a=0;a<6;a++){const t=Math.PI*(1.08-a/5*1.16);p.push([cx+(bx+Math.cos(t)*br)*w,cy+(by-Math.sin(t)*br)*h])}});const o=path(p);fill(o,c,.004*u,.004*u);ink(o,sc);return o};
+ const cloud=(cx,cy,w)=>{const o=puff(cx,cy,w,w,[[-.38,.02,.13],[-.17,-.08,.17],[.12,-.12,.2],[.37,0,.15]],'#fff');line([[cx-.5*w,cy+.045*w],[cx-.2*w,cy+.075*w],[cx+.12*w,cy+.06*w]],1);line([[cx+.2*w,cy+.07*w],[cx+.5*w,cy+.045*w]],1);line([[cx-.02*w,cy-.05*w],[cx+.05*w,cy-.09*w],[cx+.13*w,cy-.07*w]],.7)};
+ if(end)end.clouds.forEach(([a,b,w])=>cloud(W*a,b,w*u));else{const top=off-.035*u;cloud(W*.86,top+.115*u,.25*u);cloud(W*.585,off+.415*u,.2*u);cloud(W*.09,top+.15*u,.2*u);if(off>.2*u){cloud(W*.72,off*.42,.24*u);cloud(W*.2,off*.62,.17*u)}}
+ const hy=q=>off+(.775+.03*Math.sin(q*3.4+.4)-.02*q)*u,X=q=>q*W;
+ /* 울타리 */
+ const n=Math.round(W/(.062*u)),pw=W/n;for(let i=-1;i<=n;i++){const a=i*pw+fix()*.004*u,b=a+pw*.93,t=hy(i/n)-(.105+fix()*.022)*u,t2=t+(fix()-.5)*.014*u,g=hy(i/n)+.05*u;x.fillStyle=i%3?'#fde4cf':'#f6cfae';x.beginPath();[[a,g],[a,t],[b+pw*.09,t2],[b+pw*.09,g]].forEach(q=>x.lineTo(q[0],q[1]));x.fill();line([[a,g],[a+.002*u,(t+g)/2],[a,t-.004*u]],.8);line([[a-.003*u,t],[(a+b)/2,(t+t2)/2-.003*u],[a+pw,t2]],.8);if(fix()>.45){const e=a+pw*(.3+fix()*.35);line([[e,t+.03*u],[e+.004*u,t+.05*u],[e,t+(.065+fix()*.02)*u]],.5)}}
+ /* 나무 */
+ {const a=X(end?.955:.045),b=hy(end?.955:.05)+.03*u,o=path([[a-.022*u,b],[a-.012*u,b-.1*u],[a-.016*u,b-.24*u],[a+.022*u,b-.24*u],[a+.018*u,b-.1*u],[a+.034*u,b]]);fill(o,'#a86225');ink(o,1);line([[a+.002*u,b-.03*u],[a-.001*u,b-.08*u],[a+.004*u,b-.13*u]],.6);
+  const l=[];for(let i=0;i<9;i++){const t=i/9*6.283-1.2;for(let j=0;j<4;j++){const e=t+(j/4)*.698,h=1+.17*Math.sin(j/3*Math.PI);l.push([a+Math.cos(e)*.105*u*h,b-.285*u+Math.sin(e)*.078*u*h])}}const q=path(l,true);fill(q,'#7fb542',.004*u,.003*u);ink(q,1);[[-.03,-.31],[.035,-.27],[.02,-.33]].forEach(([i,j])=>line([[a+i*u,b+j*u],[a+(i+.012)*u,b+(j+.012)*u],[a+(i+.026)*u,b+(j+.002)*u]],.7))}
+ /* 언덕과 풀 */
+ {const h=[];for(let i=-1;i<=13;i++)h.push([X(i/12),hy(i/12)]);const o=path(h);fill([...o,[W+20,Hh+20],[-20,Hh+20]],'#b5d55c');ink(o,1.15);
+  const name=(a,b)=>end?end.some(q=>a>q[0]-.05*u&&a<q[2]+.02*u&&b>q[1]-4&&b<q[3]+.045*u):[-.2,.12,.35].some(d=>Math.abs(a-(W/2-.032*u)-d*u)<.12*u)&&b>off+.84*u&&b<off+1.005*u,tuft=(a,b,c)=>name(a,b)||[-1,-.35,.3,1].forEach((d,i)=>line([[a+d*.006*c*u,b],[a+d*.011*c*u,b-.012*c*u],[a+d*.02*c*u,b-(.02+(i%2)*.009)*c*u]],.75));
+  [.16,.3,.44,.55,.8,.95].forEach(q=>tuft(X(q),hy(q)+.004*u,.95));const lo=Hh-hy(.5);[[.08,.35],[.36,.42],[.5,.72],[.22,.86],[.74,.66],[.93,.5],[.62,.32],[.05,.75],[.86,.82],[.42,.9],[.67,.93]].forEach(([a,b])=>tuft(X(a),hy(a)+b*lo,1.1));
+  [[.13,.58,.09],[.42,.6,.07],[.78,.75,.1]].forEach(([a,b,w])=>name(X(a)+w*.5*u,hy(a)+b*lo)||line([[X(a),hy(a)+b*lo],[X(a)+w*.5*u,hy(a)+b*lo-.004*u],[X(a)+w*u,hy(a)+b*lo+.002*u]],.6))}
+ /* 테두리 */
+ const q=Math.max(12,Math.min(30,W*.04)),R=[[q,q],[W/2,q-1],[W-q,q],[W-q+1,Hh/2],[W-q,Hh-q],[W/2,Hh-q+1],[q,Hh-q],[q-1,Hh/2]],side=(a,b,c)=>path([R[a],R[b],R[c]]),sd=[side(0,1,2),side(2,3,4),side(4,5,6),side(6,7,0)];
+ z.beginPath();sd.flat().forEach(e=>z.lineTo(e[0],e[1]));z.fill();x.globalCompositeOperation='destination-in';x.setTransform(1,0,0,1,0,0);x.drawImage(fr,0,0);z.clearRect(0,0,W,Hh);sd.forEach(o=>ink(o,1.7,z));if(end){x.globalCompositeOperation='source-over';x.drawImage(fr,0,0)}return[m,fr]};
+const four='M.14-1H.52V.2H.8V.54H.52V1H.14V.54H-.8V.2ZM.14-.4-.27.2H.14Z';
+const num=(x,y,k,a,b)=>`<g transform="translate(${x} ${y})"><g class="hang"><path d="M0 0V${k*.62}" stroke="#15120c" stroke-width="${k*.055}"/><g transform="translate(${-.33*k} ${1.55*k}) scale(${k})" stroke="#15120c" stroke-linejoin="round" fill-rule="evenodd"><path d="${four}" transform="translate(.13 .1)" fill="${b}" stroke-width=".16"/><path d="${four}" fill="${a}" stroke-width=".1"/><path d="M.23-.9H.41M.23-.76V-.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".07" stroke-linecap="round"/></g><circle cy="${k*.5}" r="${k*.075}" fill="#fff" stroke="#15120c" stroke-width="${k*.05}"/></g></g>`;
+const draw=()=>{const m=$('main'),W=m.clientWidth,H=m.clientHeight,o=m.getBoundingClientRect(),u=Math.max(330,Math.min(640,W*.5));dpr=Math.min(2,devicePixelRatio||1);
+ const box=[...document.querySelectorAll('h1,p,a')].map(n=>{const r=document.createRange();r.selectNodeContents(n);const b=n.tagName==='A'?n.getBoundingClientRect():r.getBoundingClientRect();return[b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top]});
+ const hill=box[0][1]-Math.max(44,Math.min(W*.105,92)*1.05),k=Math.min(W*.105,(hill-40)*.2,92),cx=W/2,top=Math.max(54,hill*.16),arm=Math.min(W*.3,k*3.1),f=k*.92,low=top+k*1.55;
+ box.push([cx-arm-k,0,cx+arm+k*1.2,top+k*2.7]);
+ box.clouds=W>760?[[.11,hill*.4,.24],[.885,hill*.27,.2]]:[[.24,hill*.66,.22],[.72,hill*.54,.17]];
+ scenes=[0,1,2].map(v=>scene(v,W,H,u,hill-.79*u,box)[0]);
+ const art=$('#art');art.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ art.innerHTML=`<path d="M${cx} 0V${top}" stroke="#15120c" stroke-width="${k*.05}"/><g transform="translate(${cx} ${top})"><g id="sway"><path d="M${-arm} 0H${arm}" stroke="#15120c" stroke-width="${k*.25}" stroke-linecap="round"/><path d="M${-arm} 0H${arm}" stroke="#fff6e6" stroke-width="${k*.14}" stroke-linecap="round"/>${num(-arm,0,k,'#f2603c','#b93a1d')}${num(arm,0,k,'#3f93ff','#1c5fc4')}<g id="cut" fill="none" stroke="#15120c" stroke-width="${k*.05}" stroke-linecap="round"><path d="M0 0C${k*.06} ${k*.3} ${-k*.08} ${k*.45} ${k*.03} ${k*.72}M${k*.03} ${k*.72}l${-k*.1} ${k*.13}M${k*.03} ${k*.72}l${k*.02} ${k*.17}M${k*.03} ${k*.72}l${k*.13} ${k*.1}"/></g><path id="whole" d="M0 0V${k*.7}" stroke="#15120c" stroke-width="${k*.055}"/><circle r="${k*.12}" fill="#fff" stroke="#15120c" stroke-width="${k*.05}"/></g></g>
+<ellipse id="shade" cx="${cx+k*.1}" cy="${hill+f*.42}" rx="${f*1.15}" ry="${f*.16}" fill="#15120c" opacity=".2"/>
+<g id="face" role="button" tabindex="0" aria-label="${text[3]}"><g transform="scale(${f})"><rect x="-1" y="-1" width="2" height="2" rx=".52" transform="translate(.12 .1)" fill="#c98a00" stroke="#15120c" stroke-width=".16"/><rect class="ring" x="-1" y="-1" width="2" height="2" rx=".52" fill="#ffe11b" stroke="#15120c" stroke-width=".11"/><path d="M-.94.36C-.5.7.5.7.94.36V.48A.46.46 0 0 1 .48.94H-.48A.46.46 0 0 1-.94.48Z" fill="#ffc400"/><circle cx="-.42" cy="-.23" r=".34" fill="#15120c"/><rect x=".1" y="-.56" width=".64" height=".68" rx=".14" fill="#15120c"/><path d="M-.58-.3a.18.18 0 0 1 .12-.13M.25-.41H.4" fill="none" stroke="#fff" stroke-width=".09" stroke-linecap="round"/><path class="glad" d="M-.5.36C-.26.68.26.68.5.36" fill="none" stroke="#15120c" stroke-width=".17" stroke-linecap="round"/><path class="sad" d="M-.32.6C-.16.42.16.42.32.6" fill="none" stroke="#15120c" stroke-width=".17" stroke-linecap="round"/></g></g>`;
+ const face=$('#face'),put=()=>{const on=document.body.classList.contains('up');face.style.transform=on?`translate(${cx}px,${low}px)`:`translate(${cx}px,${hill-f*.42}px) rotate(-14deg)`;$('#shade').style.display=on?'none':''},flip=()=>{document.body.classList.toggle('up');put()};
+ put();face.onclick=flip;face.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};paint()};
+const paint=()=>{const m=scenes[calm?0:turn++%3],c=$('#bg');if(!m)return;if(c.width!==m.width||c.height!==m.height){c.width=m.width;c.height=m.height}const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(m,0,0)};
+new ResizeObserver(draw).observe($('main'));document.fonts&&document.fonts.ready.then(draw);if(!calm)setInterval(()=>document.hidden||paint(),360);
+</script>
+</body></html>
