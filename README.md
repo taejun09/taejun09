@@ -5,7 +5,7 @@
 
 ## 만든 것
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 일곱 가지 작업 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 여덟 가지 작업 |
 |:-:|:--|
 | <img src="assets/readme/return.png" width="52" alt=""> | **[리턴](https://returns.luxeret.com/)**<br>느려진 PC를 클릭 한 번으로 정리하는 윈도우 프로그램<br><sub>Rust, Tauri 2</sub> |
 | <img src="assets/readme/knowly.png" width="52" alt=""> | **[놀리 AI](https://knowly.im/)**<br>하고 싶은 말을 적으면 홈페이지를 만들어 주는 서비스<br><sub>JavaScript, WebSocket</sub> |
@@ -14,6 +14,7 @@
 | <img src="assets/readme/gilfinder.png" width="52" alt=""> | **[길파인더](https://github.com/taejun09/gilfinder)**<br>휠체어로 갈 수 있는지 미리 확인하는 웹앱<br><sub>JavaScript, Node.js</sub> |
 | <img src="assets/readme/meal.png" width="52" alt=""> | **[한국 밥상](https://github.com/taejun09/korea-table)**<br>정한 시간에 급식 메뉴를 알려 주는 웹앱<br><sub>JavaScript, Cloudflare Workers</sub> |
 | <img src="assets/readme/toss.png" width="52" alt=""> | **[토스 부스트](https://github.com/taejun09/toss-boost)**<br>금액을 넣으면 토스 송금 화면으로 이어 주는 페이지<br><sub>JavaScript, 앱 링크</sub> |
+| <img src="assets/readme/chess.png" width="52" alt=""> | **체스메이트**<br>링크만 보내면 친구와 바로 두는 3D 체스<br><sub>Three.js, Node.js, WebSocket</sub> |
 
 ## 쓰는 기술
 
