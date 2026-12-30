@@ -14,7 +14,7 @@
 | <img src="assets/readme/gilfinder.png" width="52" alt=""> | **[길파인더](https://github.com/taejun09/gilfinder)**<br>휠체어로 갈 수 있는지 미리 확인하는 웹앱<br><sub>JavaScript, Node.js</sub> |
 | <img src="assets/readme/meal.png" width="52" alt=""> | **[한국 밥상](https://github.com/taejun09/korea-table)**<br>정한 시간에 급식 메뉴를 알려 주는 웹앱<br><sub>JavaScript, Cloudflare Workers</sub> |
 | <img src="assets/readme/toss.png" width="52" alt=""> | **[토스 부스트](https://github.com/taejun09/toss-boost)**<br>금액을 넣으면 토스 송금 화면으로 이어 주는 페이지<br><sub>JavaScript, 앱 링크</sub> |
-| <img src="assets/readme/chess.png" width="52" alt=""> | **[체스메이트](https://github.com/taejun09/chessmate)**<br>링크만 보내면 친구와 바로 두는 3D 체스<br><sub>Three.js, Node.js, WebSocket</sub> |
+| <img src="assets/readme/chess.png" width="52" alt=""> | **[체스메이트](https://chessmate.taejun.xyz/)**<br>링크만 보내면 친구와 바로 두는 3D 체스<br><sub>Three.js, Cloudflare Workers, WebSocket</sub> |
 
 ## 쓰는 기술
 
